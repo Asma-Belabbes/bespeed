@@ -8,6 +8,7 @@ import 'package:beespeed/backend/services/firestore_service.dart';
 import 'package:beespeed/backend/models/order_model.dart';
 import 'driver_orders_screen.dart';
 import 'driver_notifications_screen.dart';
+import 'driver_ringing_service.dart';
 
 class DriverHomeScreen extends StatefulWidget {
   const DriverHomeScreen({super.key});
@@ -105,6 +106,7 @@ class _DriverHomeContentState extends State<DriverHomeContent> with SingleTicker
 
   StreamSubscription? _ordersSubscription;
   bool _isRinging = false;
+  final DriverRingingService _ringingService = DriverRingingService();
 
   @override
   void initState() {
@@ -114,7 +116,10 @@ class _DriverHomeContentState extends State<DriverHomeContent> with SingleTicker
       duration: const Duration(milliseconds: 1500),
     )..repeat(reverse: true);
 
-    // Initialiser l'écouteur de sonnerie
+    // Start the centralized ringing service (handles FCM + Firestore)
+    _ringingService.start();
+
+    // Initialiser l'écouteur de sonnerie (legacy fallback)
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final firestoreService = Provider.of<FirestoreService>(context, listen: false);
       _ordersSubscription = firestoreService.getAvailableOrders().listen((orders) {
@@ -140,6 +145,7 @@ class _DriverHomeContentState extends State<DriverHomeContent> with SingleTicker
       FlutterRingtonePlayer().stop();
     }
     _ordersSubscription?.cancel();
+    _ringingService.dispose();
     super.dispose();
   }
 

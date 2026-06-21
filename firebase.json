@@ -1,0 +1,26 @@
+{
+  "functions": {
+    "source": "functions"
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "doctorapplication-2e5e0",
+          "appId": "1:823173284620:android:a326cd429a5e47829eff29",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "doctorapplication-2e5e0",
+          "configurations": {
+            "android": "1:823173284620:android:a326cd429a5e47829eff29",
+            "ios": "1:823173284620:ios:2fee744d76e2f5019eff29",
+            "web": "1:823173284620:web:f40bd97ce6a416449eff29"
+          }
+        }
+      }
+    }
+  }
+}

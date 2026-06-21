@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:beespeed/backend/services/auth_service.dart';
 import 'package:beespeed/backend/services/firestore_service.dart';
 import 'driver_home_screen.dart';
+import 'package:beespeed/backend/services/messaging_service.dart';
 
 class BecomeDriverScreen extends StatefulWidget {
   const BecomeDriverScreen({super.key});
@@ -66,6 +67,13 @@ class _BecomeDriverScreenState extends State<BecomeDriverScreen> with SingleTick
       final user = authService.currentUser;
       if (user != null) {
         await firestoreService.updateUserRole(user.uid, 'driver');
+        // Save FCM token and subscribe to drivers topic
+        try {
+          await MessagingService().saveTokenForUser(user.uid);
+          await MessagingService().subscribeDriversTopic();
+        } catch (e) {
+          debugPrint('Messaging setup failed: $e');
+        }
         if (mounted) {
           _showSuccessDialog();
         }

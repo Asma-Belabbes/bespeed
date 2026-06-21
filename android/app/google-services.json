@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "823173284620",
+    "project_id": "doctorapplication-2e5e0",
+    "storage_bucket": "doctorapplication-2e5e0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:823173284620:android:a326cd429a5e47829eff29",
+        "android_client_info": {
+          "package_name": "com.beespeed.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD1gLSXkrU9JgJgFG4XkiyhSgf50kSOukg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:823173284620:android:f903a3926e94e2889eff29",
+        "android_client_info": {
+          "package_name": "com.example.doctor_applcation"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD1gLSXkrU9JgJgFG4XkiyhSgf50kSOukg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

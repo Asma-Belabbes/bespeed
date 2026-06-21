@@ -5,6 +5,7 @@ import 'package:beespeed/backend/services/firestore_service.dart';
 import 'signup_screen.dart';
 import 'home_screen.dart';
 import 'driver_home_screen.dart'; // Assuming this exists
+import 'package:beespeed/backend/services/messaging_service.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -51,6 +52,14 @@ class _LoginScreenState extends State<LoginScreen> {
         final userModel = await firestoreService.getUser(credential.user!.uid);
         if (mounted) {
           if (userModel?.role == 'driver') {
+            // Save FCM token & subscribe to topic for drivers
+            try {
+              await MessagingService().saveTokenForUser(credential.user!.uid);
+              await MessagingService().subscribeDriversTopic();
+            } catch (e) {
+              debugPrint('Messaging setup failed: $e');
+            }
+
             Navigator.pushReplacement(
               context,
               MaterialPageRoute(builder: (context) => const DriverHomeScreen()),

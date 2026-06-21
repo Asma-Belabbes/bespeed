@@ -18,7 +18,25 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> with Si
   final _packageTypes = ['صغير', 'متوسط', 'كبير', 'كبير جداً'];
   String? _selectedPackageType;
   final _descriptionController = TextEditingController();
+  final _originController = TextEditingController();
   final _addressController = TextEditingController();
+  // Zones and prices (12 zones)
+  final Map<String, double> _zonePrices = {
+    'Zone 1': 10.0,
+    'Zone 2': 12.0,
+    'Zone 3': 14.0,
+    'Zone 4': 16.0,
+    'Zone 5': 18.0,
+    'Zone 6': 20.0,
+    'Zone 7': 22.0,
+    'Zone 8': 24.0,
+    'Zone 9': 26.0,
+    'Zone 10': 28.0,
+    'Zone 11': 30.0,
+    'Zone 12': 32.0,
+  };
+  String? _selectedZone;
+  double _calculatedPrice = 0.0;
   bool _isLoading = false;
 
   @override
@@ -62,7 +80,10 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> with Si
         clientId: currentUser.uid,
         packageType: _selectedPackageType!,
         description: _descriptionController.text.trim(),
+        originAddress: _originController.text.trim(),
         address: _addressController.text.trim(),
+        zone: _selectedZone ?? '',
+        price: _calculatedPrice,
         status: 'pending',
         createdAt: DateTime.now(),
       );
@@ -217,7 +238,7 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> with Si
 
                 const SizedBox(height: 20),
 
-                // Adresse
+                // Origine et Adresse
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(
@@ -233,32 +254,37 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> with Si
                           Container(
                             padding: const EdgeInsets.all(8),
                             decoration: BoxDecoration(color: Colors.yellow.shade700, borderRadius: BorderRadius.circular(10)),
+                            child: const Icon(Icons.my_location_outlined, color: Colors.black, size: 20),
+                          ),
+                          const SizedBox(width: 12),
+                          const Text('مكان الانطلاق', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      TextField(
+                        controller: _originController,
+                        decoration: InputDecoration(
+                          hintText: 'تفاصيل مكان الانطلاق',
+                          hintTextDirection: TextDirection.rtl,
+                          prefixIcon: Icon(Icons.edit_location_alt_outlined, color: Colors.yellow.shade700),
+                          border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                        ),
+                        textDirection: TextDirection.rtl,
+                      ),
+                      const SizedBox(height: 20),
+
+                      Row(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: BoxDecoration(color: Colors.yellow.shade700, borderRadius: BorderRadius.circular(10)),
                             child: const Icon(Icons.location_on_outlined, color: Colors.black, size: 20),
                           ),
                           const SizedBox(width: 12),
-                          const Text('العنوان', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                          const Text('العنوان/الوجهة', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                         ],
                       ),
-                      const SizedBox(height: 20),
-                      Container(
-                        height: 150,
-                        decoration: BoxDecoration(
-                          color: Colors.grey.shade200,
-                          borderRadius: BorderRadius.circular(15),
-                          image: const DecorationImage(
-                            image: NetworkImage('https://via.placeholder.com/400x150/ffcc00/000000?text=+حدد+الموقع+هنا+'),
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                        child: Center(
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-                            decoration: BoxDecoration(color: Colors.black.withOpacity(0.7), borderRadius: BorderRadius.circular(25)),
-                            child: const Text('حدد الموقع هنا', style: TextStyle(color: Colors.white)),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 15),
+                      const SizedBox(height: 10),
                       TextField(
                         controller: _addressController,
                         decoration: InputDecoration(
@@ -269,6 +295,27 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> with Si
                         ),
                         textDirection: TextDirection.rtl,
                       ),
+
+                      const SizedBox(height: 15),
+
+                      // Zone selector
+                      const SizedBox(height: 10),
+                      const Text('اختر المنطقة', style: TextStyle(fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 8),
+                      DropdownButtonFormField<String>(
+                        value: _selectedZone,
+                        items: _zonePrices.keys.map((z) => DropdownMenuItem(value: z, child: Text(z))).toList(),
+                        onChanged: (val) {
+                          setState(() {
+                            _selectedZone = val;
+                            _calculatedPrice = val != null ? _zonePrices[val]! : 0.0;
+                          });
+                        },
+                        decoration: InputDecoration(border: OutlineInputBorder(borderRadius: BorderRadius.circular(12))),
+                      ),
+
+                      const SizedBox(height: 12),
+                      Text('السعر: $_calculatedPrice', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                     ],
                   ),
                 ),
